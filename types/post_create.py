@@ -31,8 +31,15 @@ class PostCreate(UniversalBaseModel):
     platform_configuration: typing_extensions.Annotated[
         typing.Optional[typing.Dict[str, typing.Any]],
         FieldMetadata(alias="platformConfiguration"),
-        pydantic.Field(alias="platformConfiguration"),
+        pydantic.Field(
+            alias="platformConfiguration",
+            description="Platform-specific settings (see GET /v0/platforms). The caption is the top-level `caption`: `platformConfiguration.caption` is rejected (400).",
+        ),
     ] = None
+    """
+    Platform-specific settings (see GET /v0/platforms). The caption is the top-level `caption`: `platformConfiguration.caption` is rejected (400).
+    """
+
     tag_ids: typing_extensions.Annotated[
         typing.Optional[typing.List[str]], FieldMetadata(alias="tagIds"), pydantic.Field(alias="tagIds")
     ] = None
