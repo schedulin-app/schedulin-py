@@ -71,7 +71,7 @@ class RawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ListPostsResponse]:
         """
-        Search and filter posts with various criteria including status, date range, social accounts, and tags
+        Search and filter posts with various criteria including status, date range, social accounts, and tags. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
 
         Parameters
         ----------
@@ -513,7 +513,7 @@ class RawPostsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[PostWithRelations]:
         """
-        Retrieve a single post by its ID with all relations
+        Retrieve a single post by its ID with all relations. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
 
         Parameters
         ----------
@@ -1661,7 +1661,7 @@ class AsyncRawPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ListPostsResponse]:
         """
-        Search and filter posts with various criteria including status, date range, social accounts, and tags
+        Search and filter posts with various criteria including status, date range, social accounts, and tags. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
 
         Parameters
         ----------
@@ -2103,7 +2103,7 @@ class AsyncRawPostsClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[PostWithRelations]:
         """
-        Retrieve a single post by its ID with all relations
+        Retrieve a single post by its ID with all relations. Each `media[]` item carries its cover in this post: `thumbnail` ({ id, url, thumbnailUrl } or null) and `thumbnailTimestampMs` (or null). `warnings` lists non-fatal publish issues (e.g. a cover the platform rejected); empty when none.
 
         Parameters
         ----------
