@@ -23,7 +23,11 @@ class PostCreate(UniversalBaseModel):
         str, FieldMetadata(alias="socialAccountId"), pydantic.Field(alias="socialAccountId")
     ]
     media: typing.Optional[typing.List[PostCreateMediaItem]] = None
-    thumbnail: typing.Optional[PostCreateThumbnail] = None
+    thumbnail: typing.Optional[PostCreateThumbnail] = pydantic.Field(default=None)
+    """
+    Cover image for the post's first video (an image URL or stored library image), used when that video has no `media[].thumbnail_url`. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a cover image through its API (the post publishes with a warning); use `media[].thumbnail_timestamp_ms` to pick a frame instead.
+    """
+
     platform_configuration: typing_extensions.Annotated[
         typing.Optional[typing.Dict[str, typing.Any]],
         FieldMetadata(alias="platformConfiguration"),

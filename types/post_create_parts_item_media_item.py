@@ -11,8 +11,6 @@ from .post_create_parts_item_media_item_tags_item import PostCreatePartsItemMedi
 
 class PostCreatePartsItemMediaItem(UniversalBaseModel):
     url: str
-    thumbnail_url: typing.Optional[str] = None
-    thumbnail_timestamp_ms: typing.Optional[float] = None
     tags: typing.Optional[typing.List[PostCreatePartsItemMediaItemTagsItem]] = None
     alt: typing.Optional[str] = None
     skip_processing: typing.Optional[bool] = pydantic.Field(default=None)
@@ -28,6 +26,16 @@ class PostCreatePartsItemMediaItem(UniversalBaseModel):
     height: typing.Optional[float] = None
     size: typing.Optional[float] = None
     duration: typing.Optional[float] = None
+    thumbnail_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Custom cover image for this video: a public image URL (imported into your media library) or a stored library image URL. Used by Instagram (Reel cover, `cover_url`) and YouTube (custom thumbnail); wins over the post-level `thumbnail`. TikTok can't take a cover image through its API, so the post publishes with a warning; use `thumbnail_timestamp_ms` there. `null` clears it; leaving it out on update keeps it.
+    """
+
+    thumbnail_timestamp_ms: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Which frame of this video to use as its cover, in milliseconds from the start. Used by TikTok (`video_cover_timestamp_ms`) and Instagram (`thumb_offset`, Reels and carousel videos; a cover image wins over it on a Reel). YouTube can't pick a frame through its API, so it's ignored there with a warning. `null` clears it; leaving it out on update keeps it.
+    """
+
     caption: typing.Optional[str] = pydantic.Field(default=None)
     """
     This photo's own caption in this post. Facebook photo posts show it when the photo is opened; Pinterest carousel Pins show it on that slide (up to 800 characters); Reddit galleries show it under that image (up to 180). Other platforms ignore it.

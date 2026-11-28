@@ -9,8 +9,6 @@ from .create_posts_response_media_item_tags_item import CreatePostsResponseMedia
 
 class CreatePostsResponseMediaItem(UniversalBaseModel):
     url: str
-    thumbnail_url: typing.Optional[str] = None
-    thumbnail_timestamp_ms: typing.Optional[float] = None
     tags: typing.Optional[typing.List[CreatePostsResponseMediaItemTagsItem]] = None
     alt: typing.Optional[str] = None
     skip_processing: typing.Optional[bool] = pydantic.Field(default=None)

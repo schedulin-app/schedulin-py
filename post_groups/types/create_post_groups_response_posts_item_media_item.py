@@ -11,8 +11,6 @@ from .create_post_groups_response_posts_item_media_item_tags_item import (
 
 class CreatePostGroupsResponsePostsItemMediaItem(UniversalBaseModel):
     url: str
-    thumbnail_url: typing.Optional[str] = None
-    thumbnail_timestamp_ms: typing.Optional[float] = None
     tags: typing.Optional[typing.List[CreatePostGroupsResponsePostsItemMediaItemTagsItem]] = None
     alt: typing.Optional[str] = None
     skip_processing: typing.Optional[bool] = pydantic.Field(default=None)

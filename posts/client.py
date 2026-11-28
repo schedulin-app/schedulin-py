@@ -25,6 +25,7 @@ from .types.list_posts_response import ListPostsResponse
 from .types.update_posts_request_media_item import UpdatePostsRequestMediaItem
 from .types.update_posts_request_parts_item import UpdatePostsRequestPartsItem
 from .types.update_posts_request_status import UpdatePostsRequestStatus
+from .types.update_posts_request_thumbnail import UpdatePostsRequestThumbnail
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -131,7 +132,7 @@ class PostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePostsResponse:
         """
-        Create a new post with media, tags, and scheduling options. Media items may reference a stored library URL or any publicly reachable image/video URL — external URLs are downloaded into the media library automatically, so clients that cannot issue a raw presigned PUT can attach media in one call.
+        Create a new post with media, tags, and scheduling options. Media items may reference a stored library URL or any publicly reachable image/video URL — external URLs are downloaded into the media library automatically, so clients that cannot issue a raw presigned PUT can attach media in one call. Video covers: each video's `media[].thumbnail_url` (an image) and/or `media[].thumbnail_timestamp_ms` (a frame); the post-level `thumbnail` is the first video's cover image when it has none. Covers in `platformConfiguration.media[]` are rejected (400). Instagram takes either (cover image on Reels, frame on Reels and carousel videos), YouTube only an image, TikTok only a frame — an unsupported cover publishes with a warning on the post.
 
         Parameters
         ----------
@@ -146,6 +147,7 @@ class PostsClient:
         media : typing.Optional[typing.Sequence[PostCreateMediaItem]]
 
         thumbnail : typing.Optional[PostCreateThumbnail]
+            Cover image for the post's first video (an image URL or stored library image), used when that video has no `media[].thumbnail_url`. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a cover image through its API (the post publishes with a warning); use `media[].thumbnail_timestamp_ms` to pick a frame instead.
 
         platform_configuration : typing.Optional[typing.Dict[str, typing.Any]]
 
@@ -263,6 +265,7 @@ class PostsClient:
         title: typing.Optional[str] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         media: typing.Optional[typing.Sequence[UpdatePostsRequestMediaItem]] = OMIT,
+        thumbnail: typing.Optional[UpdatePostsRequestThumbnail] = OMIT,
         platform_configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         status: typing.Optional[UpdatePostsRequestStatus] = OMIT,
         tag_ids: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -270,7 +273,7 @@ class PostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Post:
         """
-        Update an existing draft or scheduled post by its ID. `title` sets the post-level title; on Facebook it's an alias for `platformConfiguration.title` (the video title), and either one updates both. Send null or an empty string to clear it. `status` may be DRAFT, SCHEDULED (requires a future `scheduledAt`, either in this request or already on the post), or PROCESSING (publish now). COMPLETED and FAILED are set only by the publisher. A new `scheduledAt` must not be in the past, whatever the status (422). `media` replaces the post's media and accepts the same items as create — a stored or public URL (`{ url }`) or a media library id (`{ id }`), so the `media` array from `GET /v0/posts/{id}` can be sent back as-is. `parts` (X and Mastodon only) replaces the post's thread with the same items create accepts — part media may also be a library `{ id }`, so the `parts` array from `GET /v0/posts/{id}` round-trips — and an empty array removes the thread. On X, parts[0] is the opening tweet: sending `parts` without `caption` sets the caption to parts[0], and changing `caption` or `media` without `parts` updates parts[0] when it matched the old value. Posts that are already publishing, published, or failed can't be edited (409).
+        Update an existing draft or scheduled post by its ID. `title` sets the post-level title; on Facebook it's an alias for `platformConfiguration.title` (the video title), and either one updates both. Send null or an empty string to clear it. `status` may be DRAFT, SCHEDULED (requires a future `scheduledAt`, either in this request or already on the post), or PROCESSING (publish now). COMPLETED and FAILED are set only by the publisher. A new `scheduledAt` must not be in the past, whatever the status (422). `media` replaces the post's media and accepts the same items as create — a stored or public URL (`{ url }`) or a media library id (`{ id }`), so the `media` array from `GET /v0/posts/{id}` can be sent back as-is. `parts` (X and Mastodon only) replaces the post's thread with the same items create accepts — part media may also be a library `{ id }`, so the `parts` array from `GET /v0/posts/{id}` round-trips — and an empty array removes the thread. On X, parts[0] is the opening tweet: sending `parts` without `caption` sets the caption to parts[0], and changing `caption` or `media` without `parts` updates parts[0] when it matched the old value. `thumbnail` sets the video's custom cover image (null removes it); `media[].thumbnail_url` / `media[].thumbnail_timestamp_ms` set a per-video cover image or frame, and are kept when left out. Posts that are already publishing, published, or failed can't be edited (409).
 
         Parameters
         ----------
@@ -283,6 +286,9 @@ class PostsClient:
         scheduled_at : typing.Optional[dt.datetime]
 
         media : typing.Optional[typing.Sequence[UpdatePostsRequestMediaItem]]
+
+        thumbnail : typing.Optional[UpdatePostsRequestThumbnail]
+            Cover image for the post's first video (used when that video has no `media[].thumbnail_url`), as a library `{ id }` or an image URL (public URLs are imported). `null` removes it; leave it out to keep it. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a custom cover image through its API; use `media[].thumbnail_timestamp_ms` there.
 
         platform_configuration : typing.Optional[typing.Dict[str, typing.Any]]
 
@@ -317,6 +323,7 @@ class PostsClient:
             title=title,
             scheduled_at=scheduled_at,
             media=media,
+            thumbnail=thumbnail,
             platform_configuration=platform_configuration,
             status=status,
             tag_ids=tag_ids,
@@ -647,7 +654,7 @@ class AsyncPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreatePostsResponse:
         """
-        Create a new post with media, tags, and scheduling options. Media items may reference a stored library URL or any publicly reachable image/video URL — external URLs are downloaded into the media library automatically, so clients that cannot issue a raw presigned PUT can attach media in one call.
+        Create a new post with media, tags, and scheduling options. Media items may reference a stored library URL or any publicly reachable image/video URL — external URLs are downloaded into the media library automatically, so clients that cannot issue a raw presigned PUT can attach media in one call. Video covers: each video's `media[].thumbnail_url` (an image) and/or `media[].thumbnail_timestamp_ms` (a frame); the post-level `thumbnail` is the first video's cover image when it has none. Covers in `platformConfiguration.media[]` are rejected (400). Instagram takes either (cover image on Reels, frame on Reels and carousel videos), YouTube only an image, TikTok only a frame — an unsupported cover publishes with a warning on the post.
 
         Parameters
         ----------
@@ -662,6 +669,7 @@ class AsyncPostsClient:
         media : typing.Optional[typing.Sequence[PostCreateMediaItem]]
 
         thumbnail : typing.Optional[PostCreateThumbnail]
+            Cover image for the post's first video (an image URL or stored library image), used when that video has no `media[].thumbnail_url`. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a cover image through its API (the post publishes with a warning); use `media[].thumbnail_timestamp_ms` to pick a frame instead.
 
         platform_configuration : typing.Optional[typing.Dict[str, typing.Any]]
 
@@ -803,6 +811,7 @@ class AsyncPostsClient:
         title: typing.Optional[str] = OMIT,
         scheduled_at: typing.Optional[dt.datetime] = OMIT,
         media: typing.Optional[typing.Sequence[UpdatePostsRequestMediaItem]] = OMIT,
+        thumbnail: typing.Optional[UpdatePostsRequestThumbnail] = OMIT,
         platform_configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         status: typing.Optional[UpdatePostsRequestStatus] = OMIT,
         tag_ids: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -810,7 +819,7 @@ class AsyncPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Post:
         """
-        Update an existing draft or scheduled post by its ID. `title` sets the post-level title; on Facebook it's an alias for `platformConfiguration.title` (the video title), and either one updates both. Send null or an empty string to clear it. `status` may be DRAFT, SCHEDULED (requires a future `scheduledAt`, either in this request or already on the post), or PROCESSING (publish now). COMPLETED and FAILED are set only by the publisher. A new `scheduledAt` must not be in the past, whatever the status (422). `media` replaces the post's media and accepts the same items as create — a stored or public URL (`{ url }`) or a media library id (`{ id }`), so the `media` array from `GET /v0/posts/{id}` can be sent back as-is. `parts` (X and Mastodon only) replaces the post's thread with the same items create accepts — part media may also be a library `{ id }`, so the `parts` array from `GET /v0/posts/{id}` round-trips — and an empty array removes the thread. On X, parts[0] is the opening tweet: sending `parts` without `caption` sets the caption to parts[0], and changing `caption` or `media` without `parts` updates parts[0] when it matched the old value. Posts that are already publishing, published, or failed can't be edited (409).
+        Update an existing draft or scheduled post by its ID. `title` sets the post-level title; on Facebook it's an alias for `platformConfiguration.title` (the video title), and either one updates both. Send null or an empty string to clear it. `status` may be DRAFT, SCHEDULED (requires a future `scheduledAt`, either in this request or already on the post), or PROCESSING (publish now). COMPLETED and FAILED are set only by the publisher. A new `scheduledAt` must not be in the past, whatever the status (422). `media` replaces the post's media and accepts the same items as create — a stored or public URL (`{ url }`) or a media library id (`{ id }`), so the `media` array from `GET /v0/posts/{id}` can be sent back as-is. `parts` (X and Mastodon only) replaces the post's thread with the same items create accepts — part media may also be a library `{ id }`, so the `parts` array from `GET /v0/posts/{id}` round-trips — and an empty array removes the thread. On X, parts[0] is the opening tweet: sending `parts` without `caption` sets the caption to parts[0], and changing `caption` or `media` without `parts` updates parts[0] when it matched the old value. `thumbnail` sets the video's custom cover image (null removes it); `media[].thumbnail_url` / `media[].thumbnail_timestamp_ms` set a per-video cover image or frame, and are kept when left out. Posts that are already publishing, published, or failed can't be edited (409).
 
         Parameters
         ----------
@@ -823,6 +832,9 @@ class AsyncPostsClient:
         scheduled_at : typing.Optional[dt.datetime]
 
         media : typing.Optional[typing.Sequence[UpdatePostsRequestMediaItem]]
+
+        thumbnail : typing.Optional[UpdatePostsRequestThumbnail]
+            Cover image for the post's first video (used when that video has no `media[].thumbnail_url`), as a library `{ id }` or an image URL (public URLs are imported). `null` removes it; leave it out to keep it. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a custom cover image through its API; use `media[].thumbnail_timestamp_ms` there.
 
         platform_configuration : typing.Optional[typing.Dict[str, typing.Any]]
 
@@ -865,6 +877,7 @@ class AsyncPostsClient:
             title=title,
             scheduled_at=scheduled_at,
             media=media,
+            thumbnail=thumbnail,
             platform_configuration=platform_configuration,
             status=status,
             tag_ids=tag_ids,

@@ -186,6 +186,10 @@ if typing.TYPE_CHECKING:
         UpdatePostsRequestPartsItemMediaItemTagsItemPlatform,
         UpdatePostsRequestPartsItemMediaItemTagsItemType,
         UpdatePostsRequestStatus,
+        UpdatePostsRequestThumbnail,
+        UpdatePostsRequestThumbnailTagsItem,
+        UpdatePostsRequestThumbnailTagsItemPlatform,
+        UpdatePostsRequestThumbnailTagsItemType,
     )
     from .profiles import CreateConnectLinkProfilesResponse, DeleteProfilesResponse
     from .social_accounts import (
@@ -448,6 +452,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform": ".posts",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType": ".posts",
     "UpdatePostsRequestStatus": ".posts",
+    "UpdatePostsRequestThumbnail": ".posts",
+    "UpdatePostsRequestThumbnailTagsItem": ".posts",
+    "UpdatePostsRequestThumbnailTagsItemPlatform": ".posts",
+    "UpdatePostsRequestThumbnailTagsItemType": ".posts",
     "UpdateSocialAccountsRequestStatus": ".social_accounts",
     "UpdateSocialAccountsResponse": ".social_accounts",
     "UpdateTimezoneSocialAccountsResponse": ".social_accounts",
@@ -694,6 +702,10 @@ __all__ = [
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType",
     "UpdatePostsRequestStatus",
+    "UpdatePostsRequestThumbnail",
+    "UpdatePostsRequestThumbnailTagsItem",
+    "UpdatePostsRequestThumbnailTagsItemPlatform",
+    "UpdatePostsRequestThumbnailTagsItemType",
     "UpdateSocialAccountsRequestStatus",
     "UpdateSocialAccountsResponse",
     "UpdateTimezoneSocialAccountsResponse",

@@ -34,6 +34,10 @@ if typing.TYPE_CHECKING:
         UpdatePostsRequestPartsItemMediaItemTagsItemType,
     )
     from .update_posts_request_status import UpdatePostsRequestStatus
+    from .update_posts_request_thumbnail import UpdatePostsRequestThumbnail
+    from .update_posts_request_thumbnail_tags_item import UpdatePostsRequestThumbnailTagsItem
+    from .update_posts_request_thumbnail_tags_item_platform import UpdatePostsRequestThumbnailTagsItemPlatform
+    from .update_posts_request_thumbnail_tags_item_type import UpdatePostsRequestThumbnailTagsItemType
 _dynamic_imports: typing.Dict[str, str] = {
     "AnalyticsSeriesPostsResponse": ".analytics_series_posts_response",
     "AnalyticsSeriesPostsResponseDataItem": ".analytics_series_posts_response_data_item",
@@ -59,6 +63,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform": ".update_posts_request_parts_item_media_item_tags_item_platform",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType": ".update_posts_request_parts_item_media_item_tags_item_type",
     "UpdatePostsRequestStatus": ".update_posts_request_status",
+    "UpdatePostsRequestThumbnail": ".update_posts_request_thumbnail",
+    "UpdatePostsRequestThumbnailTagsItem": ".update_posts_request_thumbnail_tags_item",
+    "UpdatePostsRequestThumbnailTagsItemPlatform": ".update_posts_request_thumbnail_tags_item_platform",
+    "UpdatePostsRequestThumbnailTagsItemType": ".update_posts_request_thumbnail_tags_item_type",
 }
 
 
@@ -108,4 +116,8 @@ __all__ = [
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType",
     "UpdatePostsRequestStatus",
+    "UpdatePostsRequestThumbnail",
+    "UpdatePostsRequestThumbnailTagsItem",
+    "UpdatePostsRequestThumbnailTagsItemPlatform",
+    "UpdatePostsRequestThumbnailTagsItemType",
 ]

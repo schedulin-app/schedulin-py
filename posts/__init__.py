@@ -31,6 +31,10 @@ if typing.TYPE_CHECKING:
         UpdatePostsRequestPartsItemMediaItemTagsItemPlatform,
         UpdatePostsRequestPartsItemMediaItemTagsItemType,
         UpdatePostsRequestStatus,
+        UpdatePostsRequestThumbnail,
+        UpdatePostsRequestThumbnailTagsItem,
+        UpdatePostsRequestThumbnailTagsItemPlatform,
+        UpdatePostsRequestThumbnailTagsItemType,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "AnalyticsSeriesPostsResponse": ".types",
@@ -57,6 +61,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform": ".types",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType": ".types",
     "UpdatePostsRequestStatus": ".types",
+    "UpdatePostsRequestThumbnail": ".types",
+    "UpdatePostsRequestThumbnailTagsItem": ".types",
+    "UpdatePostsRequestThumbnailTagsItemPlatform": ".types",
+    "UpdatePostsRequestThumbnailTagsItemType": ".types",
 }
 
 
@@ -106,4 +114,8 @@ __all__ = [
     "UpdatePostsRequestPartsItemMediaItemTagsItemPlatform",
     "UpdatePostsRequestPartsItemMediaItemTagsItemType",
     "UpdatePostsRequestStatus",
+    "UpdatePostsRequestThumbnail",
+    "UpdatePostsRequestThumbnailTagsItem",
+    "UpdatePostsRequestThumbnailTagsItemPlatform",
+    "UpdatePostsRequestThumbnailTagsItemType",
 ]
