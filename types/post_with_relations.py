@@ -74,6 +74,10 @@ class PostWithRelations(UniversalBaseModel):
     thumbnail: typing.Optional[PostMedia] = None
     tags: typing.List[Tag]
     parts: typing.List[PostThreadPart]
+    warnings: typing.List[str] = pydantic.Field()
+    """
+    Non-fatal issues from publishing (e.g. a cover the platform rejected, a first comment that failed); empty when none.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

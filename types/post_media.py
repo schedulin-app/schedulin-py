@@ -8,6 +8,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .post_media_tags_item import PostMediaTagsItem
+from .post_media_thumbnail import PostMediaThumbnail
 
 
 class PostMedia(UniversalBaseModel):
@@ -30,6 +31,27 @@ class PostMedia(UniversalBaseModel):
     updated_at: typing_extensions.Annotated[
         dt.datetime, FieldMetadata(alias="updatedAt"), pydantic.Field(alias="updatedAt")
     ]
+    caption: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    This photo's own caption in this post (Facebook photos, Pinterest carousel slides, Reddit gallery images); null when none.
+    """
+
+    thumbnail: typing.Optional[PostMediaThumbnail] = pydantic.Field(default=None)
+    """
+    This video's own cover image in this post (set with `media[].thumbnail_url`): a library image with a ready-to-fetch `url`. null when none; the post-level `thumbnail` is then the first video's cover.
+    """
+
+    thumbnail_timestamp_ms: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="thumbnailTimestampMs"),
+        pydantic.Field(
+            alias="thumbnailTimestampMs",
+            description="The frame used as this video's cover, in ms from the start (set with `media[].thumbnail_timestamp_ms`); null when none.",
+        ),
+    ] = None
+    """
+    The frame used as this video's cover, in ms from the start (set with `media[].thumbnail_timestamp_ms`); null when none.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

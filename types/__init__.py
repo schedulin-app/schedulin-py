@@ -46,6 +46,7 @@ if typing.TYPE_CHECKING:
     from .post_media_tags_item import PostMediaTagsItem
     from .post_media_tags_item_platform import PostMediaTagsItemPlatform
     from .post_media_tags_item_type import PostMediaTagsItemType
+    from .post_media_thumbnail import PostMediaThumbnail
     from .post_publish_draft import PostPublishDraft
     from .post_retry import PostRetry
     from .post_search import PostSearch
@@ -119,6 +120,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostMediaTagsItem": ".post_media_tags_item",
     "PostMediaTagsItemPlatform": ".post_media_tags_item_platform",
     "PostMediaTagsItemType": ".post_media_tags_item_type",
+    "PostMediaThumbnail": ".post_media_thumbnail",
     "PostPublishDraft": ".post_publish_draft",
     "PostRetry": ".post_retry",
     "PostSearch": ".post_search",
@@ -216,6 +218,7 @@ __all__ = [
     "PostMediaTagsItem",
     "PostMediaTagsItemPlatform",
     "PostMediaTagsItemType",
+    "PostMediaThumbnail",
     "PostPublishDraft",
     "PostRetry",
     "PostSearch",
