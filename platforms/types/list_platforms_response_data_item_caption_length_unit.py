@@ -3,5 +3,5 @@
 import typing
 
 ListPlatformsResponseDataItemCaptionLengthUnit = typing.Union[
-    typing.Literal["characters", "graphemes", "characters_emoji_bytes"], typing.Any
+    typing.Literal["characters", "graphemes", "characters_emoji_bytes", "bytes"], typing.Any
 ]
