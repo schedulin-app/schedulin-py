@@ -9,6 +9,8 @@ from .types.overview_analytics_request_platforms_item import OverviewAnalyticsRe
 from .types.overview_analytics_response import OverviewAnalyticsResponse
 from .types.platform_breakdown_analytics_request_platforms_item import PlatformBreakdownAnalyticsRequestPlatformsItem
 from .types.platform_breakdown_analytics_response import PlatformBreakdownAnalyticsResponse
+from .types.snapshots_analytics_request_platforms_item import SnapshotsAnalyticsRequestPlatformsItem
+from .types.snapshots_analytics_response import SnapshotsAnalyticsResponse
 from .types.top_posts_analytics_request_metric import TopPostsAnalyticsRequestMetric
 from .types.top_posts_analytics_request_platforms_item import TopPostsAnalyticsRequestPlatformsItem
 from .types.top_posts_analytics_response import TopPostsAnalyticsResponse
@@ -195,6 +197,62 @@ class AnalyticsClient:
             social_account_ids=social_account_ids,
             metric=metric,
             limit=limit,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def snapshots(
+        self,
+        *,
+        collected_after: typing.Optional[str] = None,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        platforms: typing.Optional[
+            typing.Union[
+                SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]
+            ]
+        ] = None,
+        social_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SnapshotsAnalyticsResponse:
+        """
+        Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+
+        Parameters
+        ----------
+        collected_after : typing.Optional[str]
+
+        cursor : typing.Optional[str]
+
+        limit : typing.Optional[int]
+
+        platforms : typing.Optional[typing.Union[SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]]]
+
+        social_account_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SnapshotsAnalyticsResponse
+            OK
+
+        Examples
+        --------
+        from schedulin import Schedulin
+
+        client = Schedulin(
+            api_key="YOUR_API_KEY",
+        )
+        client.analytics.snapshots()
+        """
+        _response = self._raw_client.snapshots(
+            collected_after=collected_after,
+            cursor=cursor,
+            limit=limit,
+            platforms=platforms,
+            social_account_ids=social_account_ids,
             request_options=request_options,
         )
         return _response.data
@@ -405,6 +463,70 @@ class AsyncAnalyticsClient:
             social_account_ids=social_account_ids,
             metric=metric,
             limit=limit,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def snapshots(
+        self,
+        *,
+        collected_after: typing.Optional[str] = None,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        platforms: typing.Optional[
+            typing.Union[
+                SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]
+            ]
+        ] = None,
+        social_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SnapshotsAnalyticsResponse:
+        """
+        Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+
+        Parameters
+        ----------
+        collected_after : typing.Optional[str]
+
+        cursor : typing.Optional[str]
+
+        limit : typing.Optional[int]
+
+        platforms : typing.Optional[typing.Union[SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]]]
+
+        social_account_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SnapshotsAnalyticsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from schedulin import AsyncSchedulin
+
+        client = AsyncSchedulin(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.analytics.snapshots()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.snapshots(
+            collected_after=collected_after,
+            cursor=cursor,
+            limit=limit,
+            platforms=platforms,
+            social_account_ids=social_account_ids,
             request_options=request_options,
         )
         return _response.data

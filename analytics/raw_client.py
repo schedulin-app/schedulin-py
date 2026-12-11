@@ -22,6 +22,8 @@ from .types.overview_analytics_request_platforms_item import OverviewAnalyticsRe
 from .types.overview_analytics_response import OverviewAnalyticsResponse
 from .types.platform_breakdown_analytics_request_platforms_item import PlatformBreakdownAnalyticsRequestPlatformsItem
 from .types.platform_breakdown_analytics_response import PlatformBreakdownAnalyticsResponse
+from .types.snapshots_analytics_request_platforms_item import SnapshotsAnalyticsRequestPlatformsItem
+from .types.snapshots_analytics_response import SnapshotsAnalyticsResponse
 from .types.top_posts_analytics_request_metric import TopPostsAnalyticsRequestMetric
 from .types.top_posts_analytics_request_platforms_item import TopPostsAnalyticsRequestPlatformsItem
 from .types.top_posts_analytics_response import TopPostsAnalyticsResponse
@@ -427,6 +429,140 @@ class RawAnalyticsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def snapshots(
+        self,
+        *,
+        collected_after: typing.Optional[str] = None,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        platforms: typing.Optional[
+            typing.Union[
+                SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]
+            ]
+        ] = None,
+        social_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SnapshotsAnalyticsResponse]:
+        """
+        Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+
+        Parameters
+        ----------
+        collected_after : typing.Optional[str]
+
+        cursor : typing.Optional[str]
+
+        limit : typing.Optional[int]
+
+        platforms : typing.Optional[typing.Union[SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]]]
+
+        social_account_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SnapshotsAnalyticsResponse]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "v0/analytics/snapshots",
+            method="GET",
+            params={
+                "collectedAfter": collected_after,
+                "cursor": cursor,
+                "limit": limit,
+                "platforms": platforms,
+                "socialAccountIds": social_account_ids,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SnapshotsAnalyticsResponse,
+                    parse_obj_as(
+                        type_=SnapshotsAnalyticsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RateLimitErrorResponse,
+                        parse_obj_as(
+                            type_=RateLimitErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawAnalyticsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -748,6 +884,140 @@ class AsyncRawAnalyticsClient:
                     TopPostsAnalyticsResponse,
                     parse_obj_as(
                         type_=TopPostsAnalyticsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 422:
+                raise UnprocessableEntityError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ValidationErrorResponse,
+                        parse_obj_as(
+                            type_=ValidationErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        RateLimitErrorResponse,
+                        parse_obj_as(
+                            type_=RateLimitErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ErrorResponse,
+                        parse_obj_as(
+                            type_=ErrorResponse,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def snapshots(
+        self,
+        *,
+        collected_after: typing.Optional[str] = None,
+        cursor: typing.Optional[str] = None,
+        limit: typing.Optional[int] = None,
+        platforms: typing.Optional[
+            typing.Union[
+                SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]
+            ]
+        ] = None,
+        social_account_ids: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SnapshotsAnalyticsResponse]:
+        """
+        Every metrics snapshot collected for the workspace's posts, oldest first, across all posts in one feed. Use it to sync analytics instead of fetching each post's series: page with `nextCursor` while `hasMore`, save the last `nextCursor`, and pass it on your next sync to get only snapshots collected since. Start from `collectedAfter` (or the beginning) the first time. Snapshots appear once they are 5 minutes old. Posts are polled on a schedule that slows as they age, so syncing more than hourly gains little.
+
+        Parameters
+        ----------
+        collected_after : typing.Optional[str]
+
+        cursor : typing.Optional[str]
+
+        limit : typing.Optional[int]
+
+        platforms : typing.Optional[typing.Union[SnapshotsAnalyticsRequestPlatformsItem, typing.Sequence[SnapshotsAnalyticsRequestPlatformsItem]]]
+
+        social_account_ids : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SnapshotsAnalyticsResponse]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "v0/analytics/snapshots",
+            method="GET",
+            params={
+                "collectedAfter": collected_after,
+                "cursor": cursor,
+                "limit": limit,
+                "platforms": platforms,
+                "socialAccountIds": social_account_ids,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SnapshotsAnalyticsResponse,
+                    parse_obj_as(
+                        type_=SnapshotsAnalyticsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

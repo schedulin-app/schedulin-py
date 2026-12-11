@@ -13,6 +13,9 @@ if typing.TYPE_CHECKING:
     from .platform_breakdown_analytics_request_platforms_item import PlatformBreakdownAnalyticsRequestPlatformsItem
     from .platform_breakdown_analytics_response import PlatformBreakdownAnalyticsResponse
     from .platform_breakdown_analytics_response_platforms_item import PlatformBreakdownAnalyticsResponsePlatformsItem
+    from .snapshots_analytics_request_platforms_item import SnapshotsAnalyticsRequestPlatformsItem
+    from .snapshots_analytics_response import SnapshotsAnalyticsResponse
+    from .snapshots_analytics_response_data_item import SnapshotsAnalyticsResponseDataItem
     from .top_posts_analytics_request_metric import TopPostsAnalyticsRequestMetric
     from .top_posts_analytics_request_platforms_item import TopPostsAnalyticsRequestPlatformsItem
     from .top_posts_analytics_response import TopPostsAnalyticsResponse
@@ -25,6 +28,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlatformBreakdownAnalyticsRequestPlatformsItem": ".platform_breakdown_analytics_request_platforms_item",
     "PlatformBreakdownAnalyticsResponse": ".platform_breakdown_analytics_response",
     "PlatformBreakdownAnalyticsResponsePlatformsItem": ".platform_breakdown_analytics_response_platforms_item",
+    "SnapshotsAnalyticsRequestPlatformsItem": ".snapshots_analytics_request_platforms_item",
+    "SnapshotsAnalyticsResponse": ".snapshots_analytics_response",
+    "SnapshotsAnalyticsResponseDataItem": ".snapshots_analytics_response_data_item",
     "TopPostsAnalyticsRequestMetric": ".top_posts_analytics_request_metric",
     "TopPostsAnalyticsRequestPlatformsItem": ".top_posts_analytics_request_platforms_item",
     "TopPostsAnalyticsResponse": ".top_posts_analytics_response",
@@ -61,6 +67,9 @@ __all__ = [
     "PlatformBreakdownAnalyticsRequestPlatformsItem",
     "PlatformBreakdownAnalyticsResponse",
     "PlatformBreakdownAnalyticsResponsePlatformsItem",
+    "SnapshotsAnalyticsRequestPlatformsItem",
+    "SnapshotsAnalyticsResponse",
+    "SnapshotsAnalyticsResponseDataItem",
     "TopPostsAnalyticsRequestMetric",
     "TopPostsAnalyticsRequestPlatformsItem",
     "TopPostsAnalyticsResponse",
