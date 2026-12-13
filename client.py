@@ -12,6 +12,7 @@ from .environment import SchedulinEnvironment
 if typing.TYPE_CHECKING:
     from .ai.client import AiClient, AsyncAiClient
     from .analytics.client import AnalyticsClient, AsyncAnalyticsClient
+    from .comments.client import AsyncCommentsClient, CommentsClient
     from .ideas.client import AsyncIdeasClient, IdeasClient
     from .media.client import AsyncMediaClient, MediaClient
     from .platforms.client import AsyncPlatformsClient, PlatformsClient
@@ -122,6 +123,7 @@ class Schedulin:
         self._ideas: typing.Optional[IdeasClient] = None
         self._workspace: typing.Optional[WorkspaceClient] = None
         self._analytics: typing.Optional[AnalyticsClient] = None
+        self._comments: typing.Optional[CommentsClient] = None
 
     @property
     def posts(self):
@@ -226,6 +228,14 @@ class Schedulin:
 
             self._analytics = AnalyticsClient(client_wrapper=self._client_wrapper)
         return self._analytics
+
+    @property
+    def comments(self):
+        if self._comments is None:
+            from .comments.client import CommentsClient  # noqa: E402
+
+            self._comments = CommentsClient(client_wrapper=self._client_wrapper)
+        return self._comments
 
 
 def _make_default_async_client(
@@ -341,6 +351,7 @@ class AsyncSchedulin:
         self._ideas: typing.Optional[AsyncIdeasClient] = None
         self._workspace: typing.Optional[AsyncWorkspaceClient] = None
         self._analytics: typing.Optional[AsyncAnalyticsClient] = None
+        self._comments: typing.Optional[AsyncCommentsClient] = None
 
     @property
     def posts(self):
@@ -445,6 +456,14 @@ class AsyncSchedulin:
 
             self._analytics = AsyncAnalyticsClient(client_wrapper=self._client_wrapper)
         return self._analytics
+
+    @property
+    def comments(self):
+        if self._comments is None:
+            from .comments.client import AsyncCommentsClient  # noqa: E402
+
+            self._comments = AsyncCommentsClient(client_wrapper=self._client_wrapper)
+        return self._comments
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: SchedulinEnvironment) -> str:

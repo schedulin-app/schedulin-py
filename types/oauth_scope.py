@@ -14,6 +14,8 @@ OauthScope = typing.Union[
         "media:read",
         "media:write",
         "analytics:read",
+        "comments:read",
+        "comments:write",
         "org:read",
         "ai:read",
         "ai:write",
