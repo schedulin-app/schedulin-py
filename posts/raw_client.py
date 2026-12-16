@@ -1078,7 +1078,7 @@ class RawPostsClient:
         self, id: str, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[AnalyticsSeriesPostsResponse]:
         """
-        Retrieve time series analytics metrics for a post
+        Retrieve time series analytics metrics for a post, oldest first. A point is stored when a fetch finds the metrics changed, so each point's totals hold until the next one; the post's `analyticsLastFetchedAt` is when they were last confirmed.
 
         Parameters
         ----------
@@ -2671,7 +2671,7 @@ class AsyncRawPostsClient:
         self, id: str, *, limit: typing.Optional[int] = None, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[AnalyticsSeriesPostsResponse]:
         """
-        Retrieve time series analytics metrics for a post
+        Retrieve time series analytics metrics for a post, oldest first. A point is stored when a fetch finds the metrics changed, so each point's totals hold until the next one; the post's `analyticsLastFetchedAt` is when they were last confirmed.
 
         Parameters
         ----------
