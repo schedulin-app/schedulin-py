@@ -9,7 +9,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class RetrieveWorkspaceResponseLimitsChannels(UniversalBaseModel):
     used: int = pydantic.Field()
     """
-    Connected channels counting toward the limit
+    Connected channels counting toward the limit, across every workspace on the same subscription
     """
 
     limit: typing.Optional[int] = pydantic.Field(default=None)
