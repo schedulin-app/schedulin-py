@@ -5,7 +5,7 @@
   "generatorConfig": {
     "client_class_name": "Schedulin"
   },
-  "originGitCommit": "3eac4cb6d05590e59755d2486b81cc4db58878cd",
+  "originGitCommit": "ee661cf68469053b74638aa60b4ad634434e762b",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github"
